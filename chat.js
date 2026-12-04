@@ -148,7 +148,7 @@
   }
 
   const intents = [
-    { id: 'projects', label: 'Projects', keys: ['project', 'proyek', 'portfolio', 'work', 'built', 'karya'],
+    { id: 'projects', label: 'Projects', keys: ['project', 'proyek', 'portfolio', 'work', 'built', 'karya', 'pos', 'kasir', 'inventory', 'stok', 'bluetooth'],
       run(){
         say('Djody has ' + PROJECTS.length + ' projects listed here. Pick one for details.');
         chain = chain.then(() => {
@@ -165,13 +165,13 @@
           chips.appendChild(back);
         });
       } },
-    { id: 'stack', label: 'Tech stack', keys: ['stack', 'skill', 'tech', 'language', 'php', 'laravel', 'react', 'node', 'mysql', 'bahasa'],
+    { id: 'stack', label: 'Tech stack', keys: ['stack', 'skill', 'tech', 'language', 'php', 'laravel', 'livewire', 'alpine', 'tailwind', 'react', 'node', 'mysql', 'bahasa'],
       run(){
         const rows = $$('.instrument-row').map(r => r.children[0].textContent + ': ' + r.children[1].textContent);
         say(rows.join('\n'));
         menu();
       } },
-    { id: 'experience', label: 'Experience', keys: ['experience', 'pengalaman', 'career', 'job', 'history', 'role', 'kerja'],
+    { id: 'experience', label: 'Experience', keys: ['experience', 'pengalaman', 'career', 'job', 'history', 'role', 'kerja', 'specialist'],
       run(){
         const rows = $$('.timeline-item').map(t =>
           $('.timeline-period', t).textContent + ' · ' + $('h3', t).textContent + ' @ ' +
@@ -182,12 +182,12 @@
     { id: 'about', label: 'Who is Djody?', keys: ['who', 'about', 'siapa', 'tentang', 'background'],
       run(){
         const p = $('.about-text p');
-        say(p ? p.textContent : 'Full-stack web developer based in Purwakarta, Indonesia.', [{ label: 'About section', href: '#about' }]);
+        say(p ? p.textContent : 'IT Specialist and Web Developer based in Purwakarta, Indonesia.', [{ label: 'About section', href: '#about' }]);
         menu();
       } },
     { id: 'availability', label: 'Availability', keys: ['hire', 'hiring', 'available', 'availability', 'open to', 'remote', 'freelance', 'rate', 'salary', 'gaji', 'tarif'],
       run(){
-        say('Open to remote full-stack roles, freelance projects, and collaboration. Rates, notice period, and timezone overlap are not something I can answer. Ask Djody directly.', contactLinks.slice(0, 2));
+        say('Open to remote Web Developer / IT Specialist roles, freelance projects, and collaboration. Rates, notice period, and timezone overlap are not something I can answer. Ask Djody directly.', contactLinks.slice(0, 2));
         menu();
       } },
     { id: 'cv', label: 'Download CV', keys: ['cv', 'resume', 'resumé'],
@@ -222,7 +222,7 @@
     if (open){
       if (!greeted){
         greeted = true;
-        say("Hi, I'm Orbit, the signal relay for this site. I can walk you through Djody's projects, stack, and experience.");
+        say("Hi, I'm Orbit, the signal relay for this site. I can walk you through Djody's projects, stack, and experience as an IT Specialist & Web Developer.");
         menu();
       }
       if (window.matchMedia('(hover: hover)').matches) input.focus();
@@ -245,7 +245,7 @@
   hint.addEventListener('click', () => { hideHint(); setOpen(true); });
 
   fab.addEventListener('click', () => {
-    if (suppressClick) return; // this click is just the end of a drag
+    if (suppressClick) return;
     hideHint();
     setOpen(panel.hidden);
   });
@@ -256,10 +256,7 @@
     if (a && window.matchMedia('(max-width: 640px)').matches) panel.hidden = true, fab.setAttribute('aria-expanded', 'false');
   });
 
-  /* ---------- Draggable mascot ----------
-     Drag the mascot button (or the panel header on desktop).
-     Panel and hint follow the mascot. Position persists in localStorage.
-     Uses el.style.* (CSSOM), which your CSP allows; inline style="" attributes it would not. */
+  /* ---------- Draggable mascot ---------- */
   const MARGIN = 4;
   const isMobile = () => window.matchMedia('(max-width: 480px)').matches;
   let suppressClick = false;
@@ -277,14 +274,13 @@
 
     if (!panel.hidden){
       if (isMobile()){
-        // bottom sheet handled by CSS
         panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = '';
       } else {
         const w = panel.offsetWidth, h = panel.offsetHeight;
         let left = f.right - w, top;
-        if (f.top - gap - h >= m){ top = f.top - gap - h; }                 // above
-        else if (f.bottom + gap + h <= vh - m){ top = f.bottom + gap; }     // below
-        else {                                                              // beside
+        if (f.top - gap - h >= m){ top = f.top - gap - h; }
+        else if (f.bottom + gap + h <= vh - m){ top = f.bottom + gap; }
+        else {
           left = (f.left - gap - w >= m) ? f.left - gap - w : f.right + gap;
           top = f.top + f.height - h;
         }
@@ -337,7 +333,7 @@
       if (!s || e.pointerId !== s.id) return;
       const dx = e.clientX - s.px, dy = e.clientY - s.py;
       if (!s.drag){
-        if (Math.hypot(dx, dy) < 6) return; // below threshold = still a click
+        if (Math.hypot(dx, dy) < 6) return;
         s.drag = true;
         handle.setPointerCapture(s.id);
         handle.classList.add('orbit-dragging');
@@ -363,7 +359,6 @@
   makeDraggable(head, { ignore: '.orbit-close', desktopOnly: true });
   head.addEventListener('dblclick', e => { if (!e.target.closest('.orbit-close')) resetPos(); });
 
-  // Keyboard: Shift + Arrow keys move the mascot
   fab.addEventListener('keydown', e => {
     const step = 24;
     const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
