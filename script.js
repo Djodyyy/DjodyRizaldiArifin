@@ -1,5 +1,5 @@
 /* =========================================================
-   1. DATA — EDIT THIS SECTION ONLY TO UPDATE YOUR PROJECTS
+1. DATA — EDIT THIS SECTION ONLY TO UPDATE YOUR PROJECTS
    ========================================================= */
 const PROJECTS = [
   {
@@ -36,6 +36,13 @@ const PROJECTS = [
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "",
     repoUrl: "https://github.com/Djodyyy/Jawara-Group"
+  },
+  {
+    title: "POS & Inventory System — Seblak Mamih Atu",
+    desc: "Production multi-line Point of Sale (POS) and daily inventory system built for an F&B business. Includes split-screen cashier checkout, automated recipe and packaging stock deduction, stock rollback on voided orders, owner profit and cashflow reports, and direct 58mm thermal receipt printing via Web Bluetooth API (ESC/POS) without external apps or drivers.",
+    tags: ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "MySQL", "Web Bluetooth"],
+    liveUrl: "https://systemmamiatu.shop",
+    repoUrl: "https://github.com/Djodyyy/System-Mami-Atu"
   }
 ];
 /* ========================================================= */
@@ -183,4 +190,3 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   if (PROJECTS.length) selectProject(0, false);
   
 })();
-
