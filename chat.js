@@ -207,7 +207,9 @@
     if (/^(hi|hello|hey|halo|hai|yo)\b/.test(q)){
       say('Hello. Pick a topic below or type a question.'); return menu();
     }
-    const hit = intents.find(it => it.keys.some(k => new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(q)));
+    const hit = intents.find(it =>
+      it.keys.some(k => new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(q))
+    );
     if (hit) return hit.run();
     say("I only know what is on this page, and I didn't catch that. Pick a topic, or message Djody directly.", contactLinks.slice(0, 2));
     menu();

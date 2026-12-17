@@ -3,46 +3,52 @@
    ========================================================= */
 const PROJECTS = [
   {
+    title: "POS & Inventory System — Seblak Mamih Atu",
+    desc: "Production multi-line Point of Sale (POS) and daily inventory system built for an F&B business. Includes split-screen cashier checkout, automated recipe and packaging stock deduction, stock rollback on voided orders, owner profit and cashflow reports, and direct 58mm thermal receipt printing via Web Bluetooth API (ESC/POS) without external apps or drivers.",
+    tags: ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "MySQL", "Web Bluetooth"],
+    liveUrl: "https://systemmamiatu.shop",
+    repoUrl: "https://github.com/Djodyyy/System-Mami-Atu",
+    image: "" // contoh: "img/seblak-pos.webp"
+  },
+  {
     title: "Shipment, Invoice & Approval System",
     desc: "Production system for a logistics company: shipment records, split taxable/non-taxable invoicing, per-invoice and consolidated payments, and PDF/Excel/Word exports. Protected with CSRF validation, server-side role checks, row locking, and database transactions.",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "https://www.yudhakaryabarokah.com/index.php",
-    repoUrl: ""
+    repoUrl: "",
+    image: ""
   },
   {
     title: "Desa Cibening Information System",
     desc: "Village administration and public information system: population data and statistics, officials, development programs, budget transparency, and public content, with Admin, Village Head, and Resident roles.",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "https://desa-cibening.com/index.php",
-    repoUrl: ""
+    repoUrl: "",
+    image: ""
   },
   {
     title: "IT-System",
     desc: "Internal IT asset management app: asset, printer and cartridge inventory, IP address management, maintenance history, role-based access, and reports.",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "",
-    repoUrl: "https://github.com/Djodyyy/IT-System"
+    repoUrl: "https://github.com/Djodyyy/IT-System",
+    image: ""
   },
   {
     title: "Dure Family Coffee",
     desc: "Cafe cashier and inventory system with cost calculation for daily operations.",
     tags: ["Node.js", "Express", "React", "MySQL"],
     liveUrl: "",
-    repoUrl: "https://github.com/Djodyyy/dure-family-coffee"
+    repoUrl: "https://github.com/Djodyyy/dure-family-coffee",
+    image: ""
   },
   {
     title: "Jawara Group",
     desc: "MLM management system: member and non-member pricing, member registration, and a sponsor/upline/downline network tree with levels and ranks.",
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "",
-    repoUrl: "https://github.com/Djodyyy/Jawara-Group"
-  },
-  {
-    title: "POS & Inventory System — Seblak Mamih Atu",
-    desc: "Production multi-line Point of Sale (POS) and daily inventory system built for an F&B business. Includes split-screen cashier checkout, automated recipe and packaging stock deduction, stock rollback on voided orders, owner profit and cashflow reports, and direct 58mm thermal receipt printing via Web Bluetooth API (ESC/POS) without external apps or drivers.",
-    tags: ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "MySQL", "Web Bluetooth"],
-    liveUrl: "https://systemmamiatu.shop",
-    repoUrl: "https://github.com/Djodyyy/System-Mami-Atu"
+    repoUrl: "https://github.com/Djodyyy/Jawara-Group",
+    image: ""
   }
 ];
 /* ========================================================= */
@@ -51,7 +57,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Starfield (sized to the viewport, not the whole page) ---------- */
+/* ---------- Starfield (sized to the viewport) ---------- */
 (function starfield(){
   const canvas = document.getElementById('starfield');
   const ctx = canvas.getContext('2d');
@@ -145,6 +151,17 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     card.className = 'project-card visible';
     card.id = 'card-' + i;
 
+    if (p.image) {
+      const thumb = document.createElement('div');
+      thumb.className = 'p-thumb';
+      const img = document.createElement('img');
+      img.src = p.image;
+      img.alt = p.title + ' preview';
+      img.loading = 'lazy';
+      thumb.appendChild(img);
+      card.appendChild(thumb);
+    }
+
     const indexEl = document.createElement('div');
     indexEl.className = 'p-index';
     indexEl.textContent = `PROJECT ${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
@@ -188,5 +205,4 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   }
 
   if (PROJECTS.length) selectProject(0, false);
-  
 })();
