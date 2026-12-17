@@ -195,7 +195,7 @@ nav {
   gap: 12px;
 }
 
-/* ---------- PORTHOLE PHOTO (OPSI 2) ---------- */
+/* ---------- PORTHOLE PHOTO (TRANSPARAN / MENYATU DENGAN SPACE) ---------- */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -232,11 +232,10 @@ nav {
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--star-gold-dim);
-  background: #000;
+  background: transparent;
   box-shadow:
-    0 0 0 8px rgba(19, 26, 43, 0.85),
-    0 0 40px rgba(232, 184, 109, 0.16),
-    inset 0 0 28px rgba(11, 14, 26, 0.7);
+    0 0 0 8px rgba(19, 26, 43, 0.35),
+    0 0 40px rgba(232, 184, 109, 0.16);
 }
 
 .porthole-frame img {
@@ -247,6 +246,7 @@ nav {
   object-fit: cover;
   object-position: center 20%;
   display: block;
+  mix-blend-mode: lighten;
 }
 
 .porthole-badge {
@@ -274,25 +274,6 @@ nav {
 @keyframes drift {
   0%, 100% { transform: translateY(0) rotate(6deg); }
   50% { transform: translateY(-16px) rotate(2deg); }
-}
-
-/* Tambahan pengaman biar di HP tetap kecil & rapi */
-@media (max-width: 820px) {
-  .hero {
-    padding: 64px 0 60px;
-  }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .hero-visual {
-    order: -1;
-  }
-  .porthole,
-  .porthole-frame {
-    width: 210px;
-    height: 210px;
-  }
 }
 
 /* ---------- SECTIONS ---------- */
@@ -642,7 +623,8 @@ footer {
   .hero-visual {
     order: -1;
   }
-  .porthole {
+  .porthole,
+  .porthole-frame {
     width: 210px;
     height: 210px;
   }
