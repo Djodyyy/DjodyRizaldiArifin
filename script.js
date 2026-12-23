@@ -1,3 +1,6 @@
+/* =========================================================
+   1. DATA PROJECTS
+   ========================================================= */
 const PROJECTS = [
   {
     title: "POS & Inventory System — Seblak Mamih Atu",
@@ -5,7 +8,7 @@ const PROJECTS = [
     tags: ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "MySQL", "Web Bluetooth"],
     liveUrl: "https://systemmamiatu.shop",
     repoUrl: "https://github.com/Djodyyy/System-Mami-Atu",
-    image: ""
+    image: "" // contoh: "img/seblak-pos.webp"
   },
   {
     title: "Shipment, Invoice & Approval System",
@@ -53,7 +56,48 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Scroll Reveal Observer ---------- */
+/* =========================================================
+   2. THEME TOGGLE (LIGHT / DARK) + LOCALSTORAGE
+   ========================================================= */
+(function themeSwitcher() {
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('theme-toggle');
+  const iconEl = document.getElementById('theme-icon');
+  const labelEl = document.getElementById('theme-label');
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    if (theme === 'light') {
+      iconEl.textContent = '☾';
+      labelEl.textContent = 'Dark';
+    } else {
+      iconEl.textContent = '☀';
+      labelEl.textContent = 'Light';
+    }
+    try {
+      localStorage.setItem('portfolioTheme', theme);
+    } catch (e) {}
+  }
+
+  let savedTheme = 'dark';
+  try {
+    const stored = localStorage.getItem('portfolioTheme');
+    if (stored === 'light' || stored === 'dark') savedTheme = stored;
+  } catch (e) {}
+
+  applyTheme(savedTheme);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
+})();
+
+/* =========================================================
+   3. SCROLL REVEAL OBSERVER
+   ========================================================= */
 const revealObserver = new IntersectionObserver((entries, obs) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -75,16 +119,17 @@ function observeReveals(scope = document) {
   targets.forEach(el => revealObserver.observe(el));
 }
 
-/* ---------- Auto-tag elemen statis di HTML ---------- */
 document.querySelectorAll(
   '.hero-meta, .hero-title, .hero-bottom, .sec-header, .about-left, .about-right, .timeline-item, .contact-box'
-).forEach((el, i) => {
+).forEach(el => {
   el.classList.add('reveal');
   if (el.classList.contains('hero-title')) el.classList.add('reveal-delay-1');
   if (el.classList.contains('hero-bottom')) el.classList.add('reveal-delay-2');
 });
 
-/* ---------- Render Projects + Filter ---------- */
+/* =========================================================
+   4. RENDER PROJECTS + FILTER
+   ========================================================= */
 (function renderProjects() {
   const container = document.getElementById('project-cards');
   const filterBtns = document.querySelectorAll('.filter-btn');
