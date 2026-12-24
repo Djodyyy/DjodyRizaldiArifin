@@ -1,5 +1,10 @@
 /* =========================================================
    1. DATA PROJECTS
+   - image        : banner/thumbnail untuk kartu portofolio (16:9)
+   - imageDesktop : screenshot asli untuk layar PC di Hero
+   - imageTablet  : screenshot asli untuk layar Tablet di Hero
+   - imageMobile  : screenshot asli untuk layar Mobile di Hero
+   - screenImage  : opsional fallback satu screenshot untuk 3 layar Hero
    ========================================================= */
 const PROJECTS = [
   {
@@ -8,7 +13,10 @@ const PROJECTS = [
     tags: ["Laravel", "Livewire", "Alpine.js", "Tailwind CSS", "MySQL", "Web Bluetooth"],
     liveUrl: "https://systemmamiatu.shop",
     repoUrl: "https://github.com/Djodyyy/System-Mami-Atu",
-    image: "" // contoh: "img/seblak-pos.webp"
+    image: "img/systempos/System-Mami-Atu.jpeg",
+    imageDesktop: "img/systempos/sym-dashboard.jpeg",
+    imageTablet: "img/systempos/sym-tablet.jpeg",
+    imageMobile: "img/systempos/sym-mobile.jpeg"
   },
   {
     title: "Shipment, Invoice & Approval System",
@@ -16,7 +24,10 @@ const PROJECTS = [
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "https://www.yudhakaryabarokah.com/index.php",
     repoUrl: "",
-    image: ""
+    image: "img/yudhakaryabarokah/yudha-karya-barokah.jpeg",
+    imageDesktop: "img/yudhakaryabarokah/ykb-dashboard.jpeg", 
+    imageTablet: "img/yudhakaryabarokah/ykb-invoice.jpeg",  
+    imageMobile: "img/yudhakaryabarokah/ykb-login.jpeg" 
   },
   {
     title: "Desa Cibening Information System",
@@ -24,7 +35,10 @@ const PROJECTS = [
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "https://desa-cibening.com/index.php",
     repoUrl: "",
-    image: ""
+    image: "img/desacibening/desa-cibening.jpeg",
+    imageDesktop: "img/desacibening/db-dashboard.jpeg",
+    imageTablet: "img/desacibening/db-tablet.jpeg",
+    imageMobile: "img/desacibening/db-login.jpeg"
   },
   {
     title: "IT-System",
@@ -32,7 +46,10 @@ const PROJECTS = [
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "",
     repoUrl: "https://github.com/Djodyyy/IT-System",
-    image: ""
+    image: "img/itsystem/it-system.jpeg",
+    imageDesktop: "img/itsystem/it-dashboard.jpeg",
+    imageTablet: "img/itsystem/it-tablet.jpeg",
+    imageMobile: "img/itsystem/it-login.jpeg"
   },
   {
     title: "Dure Family Coffee",
@@ -40,7 +57,10 @@ const PROJECTS = [
     tags: ["Node.js", "Express", "React", "MySQL"],
     liveUrl: "",
     repoUrl: "https://github.com/Djodyyy/dure-family-coffee",
-    image: ""
+    image: "img/durefamilycoffee/durefamilycoffee.jpeg",
+    imageDesktop: "img/durefamilycoffee/durefamilycoffee-dashboard.jpeg",
+    imageTablet: "img/durefamilycoffee/durefamilycoffee-tablet.jpeg",
+    imageMobile: "img/durefamilycoffee/durefamilycoffee-login.jpeg"
   },
   {
     title: "Jawara Group",
@@ -48,7 +68,10 @@ const PROJECTS = [
     tags: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     liveUrl: "",
     repoUrl: "https://github.com/Djodyyy/Jawara-Group",
-    image: ""
+    image: "img/jawaragroup/jawaragroup.jpeg",
+    imageDesktop: "img/jawaragroup/jawaragroup-dashboard.jpeg",
+    imageTablet: "img/jawaragroup/jawaragroup-tablet.jpeg",
+    imageMobile: "img/jawaragroup/jawaragroup-login.jpeg"
   }
 ];
 
@@ -120,11 +143,10 @@ function observeReveals(scope = document) {
 }
 
 document.querySelectorAll(
-  '.hero-meta, .hero-title, .hero-bottom, .sec-header, .about-left, .about-right, .timeline-item, .contact-box'
+  '.hero-left, .hero-showcase, .sec-header, .about-left, .about-right, .timeline-item, .contact-box'
 ).forEach(el => {
   el.classList.add('reveal');
-  if (el.classList.contains('hero-title')) el.classList.add('reveal-delay-1');
-  if (el.classList.contains('hero-bottom')) el.classList.add('reveal-delay-2');
+  if (el.classList.contains('hero-showcase')) el.classList.add('reveal-delay-1');
 });
 
 /* =========================================================
@@ -134,18 +156,28 @@ document.querySelectorAll(
   const container = document.getElementById('project-cards');
   const filterBtns = document.querySelectorAll('.filter-btn');
 
+  function makePlaceholder(text) {
+    const ph = document.createElement('div');
+    ph.className = 'p-placeholder';
+    ph.textContent = text;
+    return ph;
+  }
+
   function buildCards(filter = 'all') {
-    container.innerHTML = '';
+    container.textContent = '';
 
     const filtered = PROJECTS.filter(p =>
       filter === 'all' ? true : p.tags.includes(filter)
     );
 
     filtered.forEach((p, idx) => {
+      const originalIndex = PROJECTS.indexOf(p);
+      const labelText = `PROJECT ${String(idx + 1).padStart(2, '0')}`;
+
       const card = document.createElement('article');
       card.className = 'project-card reveal';
       if (idx % 2 === 1) card.classList.add('reveal-delay-1');
-      card.id = 'card-' + idx;
+      card.id = 'card-' + originalIndex;
 
       const thumb = document.createElement('div');
       thumb.className = 'p-thumb';
@@ -154,17 +186,22 @@ document.querySelectorAll(
         img.src = p.image;
         img.alt = p.title;
         img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          thumb.textContent = '';
+          thumb.appendChild(makePlaceholder(labelText));
+        }, { once: true });
         thumb.appendChild(img);
       } else {
-        const ph = document.createElement('div');
-        ph.className = 'p-placeholder';
-        ph.textContent = `PROJECT ${String(idx + 1).padStart(2, '0')}`;
-        thumb.appendChild(ph);
+        thumb.appendChild(makePlaceholder(labelText));
       }
 
       const meta = document.createElement('div');
       meta.className = 'p-meta';
-      meta.innerHTML = `<span>${String(idx + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}</span><span>${p.tags[0]}</span>`;
+      const metaLeft = document.createElement('span');
+      metaLeft.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
+      const metaRight = document.createElement('span');
+      metaRight.textContent = p.tags[0];
+      meta.append(metaLeft, metaRight);
 
       const h3 = document.createElement('h3');
       h3.textContent = p.title;
@@ -217,6 +254,137 @@ document.querySelectorAll(
   });
 
   buildCards('all');
+})();
+
+/* =========================================================
+   5. HERO DEVICE SHOWCASE SLIDER (PC, TABLET & MOBILE)
+   - Memakai imageDesktop / imageTablet / imageMobile / screenImage
+   - Tidak memakai p.image supaya banner mockup tidak jadi "device di dalam device"
+   - Jika gambar kosong atau gagal dimuat, fallback ke mockup UI bersih
+   ========================================================= */
+(function heroShowcase() {
+  const stage = document.querySelector('.showcase-stage');
+  const urlEl = document.getElementById('sc-url');
+  const titleEl = document.getElementById('sc-title');
+  const counterEl = document.getElementById('sc-counter');
+  const desktopScreen = document.getElementById('sc-desktop-screen');
+  const tabletScreen = document.getElementById('sc-tablet-screen');
+  const mobileScreen = document.getElementById('sc-mobile-screen');
+  const prevBtn = document.getElementById('sc-prev');
+  const nextBtn = document.getElementById('sc-next');
+
+  if (!stage || !PROJECTS.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  function renderFallback(el, p, mode) {
+    el.textContent = '';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'sc-mock-ui';
+
+    const badge = document.createElement('span');
+    badge.className = 'sc-mock-badge';
+    badge.textContent = p.tags[0];
+
+    const title = document.createElement('div');
+    title.className = 'sc-mock-title';
+    title.textContent = mode === 'mobile' ? p.tags[0] : p.title;
+
+    const bars = document.createElement('div');
+    bars.className = 'sc-mock-bars';
+    bars.append(
+      document.createElement('span'),
+      document.createElement('span'),
+      document.createElement('span')
+    );
+
+    wrap.append(badge, title, bars);
+    el.appendChild(wrap);
+  }
+
+  function renderScreen(el, p, mode) {
+    const src =
+      (mode === 'desktop' && p.imageDesktop) ||
+      (mode === 'tablet' && p.imageTablet) ||
+      (mode === 'mobile' && p.imageMobile) ||
+      p.screenImage ||
+      '';
+
+    if (!src) {
+      renderFallback(el, p, mode);
+      return;
+    }
+
+    el.textContent = '';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `${p.title} ${mode} view`;
+    img.addEventListener('error', () => {
+      renderFallback(el, p, mode);
+    }, { once: true });
+    el.appendChild(img);
+  }
+
+  function showSlide(index) {
+    current = (index + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[current];
+
+    stage.classList.add('is-switching');
+    setTimeout(() => {
+      const displayUrl = p.liveUrl
+        ? p.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')
+        : 'github.com/Djodyyy';
+
+      urlEl.textContent = displayUrl;
+      titleEl.textContent = `${p.title} ↗`;
+      titleEl.href = p.liveUrl || '#work';
+      if (p.liveUrl) {
+        titleEl.target = '_blank';
+        titleEl.rel = 'noopener noreferrer';
+      } else {
+        titleEl.removeAttribute('target');
+        titleEl.removeAttribute('rel');
+      }
+      counterEl.textContent = `${current + 1} / ${PROJECTS.length}`;
+
+      renderScreen(desktopScreen, p, 'desktop');
+      renderScreen(tabletScreen, p, 'tablet');
+      renderScreen(mobileScreen, p, 'mobile');
+
+      stage.classList.remove('is-switching');
+    }, 180);
+  }
+
+  function startAuto() {
+    if (reduceMotion) return;
+    stopAuto();
+    timer = setInterval(() => showSlide(current + 1), 4500);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  prevBtn.addEventListener('click', () => {
+    showSlide(current - 1);
+    startAuto();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    showSlide(current + 1);
+    startAuto();
+  });
+
+  stage.addEventListener('mouseenter', stopAuto);
+  stage.addEventListener('mouseleave', startAuto);
+
+  showSlide(0);
+  startAuto();
 })();
 
 observeReveals(document);

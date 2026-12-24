@@ -142,7 +142,6 @@
     const p = PROJECTS[i];
     const links = [{ label: 'See card', href: '#card-' + i }];
     if (p.liveUrl) links.push({ label: 'Live site', href: p.liveUrl, ext: true });
-    if (p.repoUrl) links.push({ label: 'Source code', href: p.repoUrl, ext: true });
     say(p.title + ' — ' + p.desc + ' Stack: ' + p.tags.join(', ') + '.', links);
     menu();
   }
@@ -181,8 +180,8 @@
       } },
     { id: 'about', label: 'Who is Djody?', keys: ['who', 'about', 'siapa', 'tentang', 'background'],
       run(){
-        const p = $('.about-text p');
-        say(p ? p.textContent : 'IT Specialist and Web Developer based in Purwakarta, Indonesia.', [{ label: 'About section', href: '#about' }]);
+        const p = $('.about-right .lead') || $('.about-right p') || $('.about-text p');
+        say(p ? p.textContent.trim().replace(/\s+/g, ' ') : 'IT Specialist and Web Developer based in Purwakarta, Indonesia.', [{ label: 'About section', href: '#about' }]);
         menu();
       } },
     { id: 'availability', label: 'Availability', keys: ['hire', 'hiring', 'available', 'availability', 'open to', 'remote', 'freelance', 'rate', 'salary', 'gaji', 'tarif'],

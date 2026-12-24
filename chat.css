@@ -9,8 +9,8 @@
 .orbit-fab:hover{ border-color:var(--star-gold); }
 .orbit-fab svg{ width:44px; height:44px; animation:orbit-bob 5s ease-in-out infinite; }
 @keyframes orbit-ping{
-  0%{ box-shadow:0 0 0 0 rgba(232,184,109,.35); }
-  70%,100%{ box-shadow:0 0 0 16px rgba(232,184,109,0); }
+  0%{ box-shadow:0 0 0 0 rgba(142,142,136,.35); }
+  70%,100%{ box-shadow:0 0 0 16px rgba(142,142,136,0); }
 }
 @keyframes orbit-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
 
@@ -18,7 +18,7 @@
   position:fixed; right:20px; bottom:96px; z-index:60;
   width:min(440px, calc(100vw - 40px)); height:min(620px, calc(100vh - 128px));
   display:flex; flex-direction:column;
-  padding:0; /* override the global section{padding:120px 0} from style.css */
+  padding:0;
   background:var(--bg-panel); border:1px solid var(--line-faint); border-radius:var(--radius);
   box-shadow:0 20px 60px rgba(0,0,0,.55);
 }
@@ -40,7 +40,7 @@
 .orbit-user{ align-self:flex-end; background:var(--star-gold); color:var(--bg-void); }
 .orbit-links{ display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
 .orbit-links a{ font-family:var(--font-mono); font-size:12px; color:var(--star-gold); border-bottom:1px solid var(--star-gold-dim); }
-.orbit-links a:hover{ color:#fff; }
+.orbit-links a:hover{ color:var(--text-main); opacity:.75; }
 
 .orbit-typing{ display:flex; gap:5px; padding:14px 12px; }
 .orbit-typing span{ width:6px; height:6px; border-radius:50%; background:var(--text-dim); animation:orbit-dot 1s ease-in-out infinite; }
